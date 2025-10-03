@@ -1,0 +1,111 @@
+.navigation {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #667eea;
+  text-decoration: none;
+  margin-right: 2rem;
+}
+
+.nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  flex: 1; /* stretch to allow pushing HOME to the right */
+}
+
+/* Legacy nav-link retained for backward compatibility */
+.nav-link {
+  padding: 0.5rem 1rem;
+  color: #333;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Chip styles */
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #bbf7d0; /* light green border */
+  background: #ecfdf5;       /* very light green */
+  color: #047857;            /* green-700 text */
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.03) inset;
+  transition: all 0.2s ease;
+}
+
+.nav-chip:hover {
+  transform: translateY(-1px);
+  background: #d1fae5;       /* light green hover */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+.nav-chip-home {
+  background: #ecfdf5;
+  margin-left: auto; /* push HOME to the far right */
+}
+
+.nav-chip.active {
+  background: #34d399;       /* green-400 active */
+  color: #fff;
+  border-color: #34d399;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+}
+
+.nav-chip:focus-visible {
+  outline: 3px solid rgba(5,150,105,0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .nav-menu {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .nav-link,
+  .nav-chip {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
